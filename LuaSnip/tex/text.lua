@@ -53,8 +53,14 @@ return {
     titled_env("kor", "korollar"),
     titled_env("bem", "bemerkung"),
     titled_env("bsp", "beispiel"),
-    s({ trig = "bew", condition = tex.line_begin, desc = "Beweis" },
-        fmta("\\begin{proof}\n\t<>\n\\end{proof}", { i(0) })),
+    titled_env("bew", "proof"),
+    s({ trig = "ind", condition = tex.line_begin, desc = "Induktionsbeweis" }, fmta([[
+\begin{proof}[Induktion über $<>$]
+	\begin{enumerate}
+		\item \IA{<> = <>} <>
+		\item \IS{<>} Die Behauptung gelte für ein $<> \ge <>$ (Induktionsvoraussetzung). <>
+	\end{enumerate}
+\end{proof}]], { i(1, "n"), rep(1), i(2, "1"), i(3), rep(1), rep(1), rep(2), i(0) })),
     s({ trig = "auf", condition = tex.line_begin, desc = "Aufgabe" },
         fmta("\\begin{aufgabe}\n\t<>\n\\end{aufgabe}", { i(0) })),
 }

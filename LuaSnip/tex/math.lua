@@ -24,7 +24,7 @@ local symbols = {
     [">>"] = "\\gg", ["<<"] = "\\ll", ["~~"] = "\\approx ",
     ["->"] = "\\to ", ["!>"] = "\\mapsto ", ["||"] = " \\mid ",
     ["**"] = "\\cdot ", ["xx"] = "\\times ", ["\\\\\\"] = "\\setminus ",
-    ["<!"] = "\\triangleleft ", ["<>"] = "\\diamond ",
+    ["~>"] = "\\curvearrowright ", ["<!"] = "\\triangleleft ", ["<>"] = "\\diamond ",
     ["ooo"] = "\\infty", ["lll"] = "\\ell", ["nabl"] = "\\nabla ",
     ["EE"] = "\\exists ", ["AA"] = "\\forall ",
     ["inn"] = "\\in ", ["notin"] = "\\notin ", ["cc"] = "\\subset ",
@@ -97,6 +97,11 @@ local snippets = {
     m({ trig = "floor" }, fmta("\\left\\lfloor <> \\right\\rfloor", { i(1) })),
     m({ trig = "norm" }, fmta("\\|<>\\|", { i(1) })),
     m({ trig = "set" }, fmta("\\{<>\\}", { i(1) })),
+
+    -- Beschriften (die äußeren {} halten den Abstand zu folgenden + und = richtig)
+    m({ trig = "ub", desc = "\\underbrace{}_{}" }, fmta("{\\underbrace{<>}_{<>}}", { d(1, tex.visual), i(2) })),
+    m({ trig = "ob", desc = "\\overbrace{}^{}" }, fmta("{\\overbrace{<>}^{<>}}", { d(1, tex.visual), i(2) })),
+    m({ trig = "ov", desc = "\\overset{}{}, z. B. IV über =" }, fmta("\\overset{<>}{<>}", { i(1), i(2) })),
 
     -- Größere Konstrukte
     m({ trig = "sq" }, fmta("\\sqrt{<>}", { d(1, tex.visual) })),
