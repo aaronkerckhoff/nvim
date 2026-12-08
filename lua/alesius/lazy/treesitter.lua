@@ -7,9 +7,11 @@ return {
         configs.setup({
             ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "python", "java", "astro", "html", "css", "javascript", "typescript", "rust", "svelte" },
             auto_install = true,
+            ignore_install = { "latex" },
             highlight = {
                 enable = true,
-                additional_vim_regex_highlighting = { "latex" },
+                -- vimtex needs its own syntax highlighting to detect math zones
+                disable = { "latex" },
             },
             indent = { enable = true },
         })
