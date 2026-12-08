@@ -1,6 +1,7 @@
 return {
     "ThePrimeagen/refactoring.nvim",
     dependencies = {
+        "lewis6991/async.nvim",
         "nvim-lua/plenary.nvim",
         "nvim-treesitter/nvim-treesitter",
     },
@@ -9,9 +10,11 @@ return {
         require("refactoring").setup()
     end,
 
-    vim.keymap.set("v", "<leader>re", "<cmd>Refactor extract<CR>"),
-    vim.keymap.set("v", "<leader>rf", "<cmd>Refactor extract_to_file<CR>"),
-    vim.keymap.set("v", "<leader>rv", "<cmd>Refactor extract_var<CR>"),
-    vim.keymap.set("n", "<leader>rb", "<cmd>Refactor extract_block<CR>"),
-    vim.keymap.set("n", "<leader>rbf", "<cmd>Refactor extract_block_to_file<CR>"),
+    keys = {
+        { "<leader>re", "<cmd>Refactor extract<CR>", mode = "v", desc = "Extract function" },
+        { "<leader>rf", "<cmd>Refactor extract_to_file<CR>", mode = "v", desc = "Extract function to file" },
+        { "<leader>rv", "<cmd>Refactor extract_var<CR>", mode = "v", desc = "Extract variable" },
+        { "<leader>rb", "<cmd>Refactor extract_block<CR>", mode = "n", desc = "Extract block" },
+        { "<leader>rbf", "<cmd>Refactor extract_block_to_file<CR>", mode = "n", desc = "Extract block to file" },
+    },
 }
