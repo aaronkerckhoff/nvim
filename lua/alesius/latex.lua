@@ -18,6 +18,11 @@ M.line_begin = expand_conds.line_begin
 -- so commands typed by hand (e.g. \sin, \cvec) are left alone.
 M.not_after_command = expand_conds.trigger_not_preceded_by("[%w_\\]")
 
+-- Snippets, die markierten Text umschließen (markieren, <Tab>, Trigger), sollen
+-- direkt nach dem Ausschneiden immer auslösen, auch wenn davor ein Buchstabe steht.
+local selection_pending = make_condition(function() return vim.b.LUASNIP_SELECT_RAW ~= nil end)
+M.word_or_selection = M.not_after_command + selection_pending
+
 -- Dynamic node body: the text cut with <Tab> in visual mode, or an empty insert.
 function M.visual(_, parent)
     local selection = parent.snippet.env.LS_SELECT_RAW

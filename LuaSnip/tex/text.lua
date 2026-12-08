@@ -29,7 +29,7 @@ end
 return {
     auto({ trig = "mk", condition = tex.in_text, desc = "Inline-Mathe" },
         fmta("$<>$<><>", { i(1), f(space_after_math, { 2 }), i(2) })),
-    auto({ trig = "dm", condition = tex.in_text, desc = "Abgesetzte Mathe" },
+    auto({ trig = "dm", condition = tex.in_text * tex.word_or_selection, wordTrig = false, desc = "Abgesetzte Mathe" },
         fmta("\\[\n\t<>\n\\]", { d(1, tex.visual) })),
     auto({ trig = "ali", condition = tex.in_text * tex.line_begin, desc = "align*" },
         fmta("\\begin{align*}\n\t<>\n\\end{align*}", { d(1, tex.visual) })),

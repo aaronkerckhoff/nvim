@@ -10,6 +10,8 @@ local math_cond = tex.in_math * tex.not_after_command
 local m = ls.extend_decorator.apply(s, { snippetType = "autosnippet", condition = math_cond })
 -- Same, but expands mid-word (for symbol triggers like -> or **).
 local mi = ls.extend_decorator.apply(s, { snippetType = "autosnippet", condition = tex.in_math, wordTrig = false })
+-- Autosnippet in math that wraps a cut selection (see tex.word_or_selection).
+local mw = ls.extend_decorator.apply(s, { snippetType = "autosnippet", condition = tex.in_math * tex.word_or_selection, wordTrig = false })
 -- Tab-triggered snippet in math.
 local mt = ls.extend_decorator.apply(s, { condition = tex.in_math })
 
@@ -99,17 +101,17 @@ local snippets = {
     m({ trig = "set" }, fmta("\\{<>\\}", { i(1) })),
 
     -- Beschriften (die äußeren {} halten den Abstand zu folgenden + und = richtig)
-    m({ trig = "ub", desc = "\\underbrace{}_{}" }, fmta("{\\underbrace{<>}_{<>}}", { d(1, tex.visual), i(2) })),
-    m({ trig = "ob", desc = "\\overbrace{}^{}" }, fmta("{\\overbrace{<>}^{<>}}", { d(1, tex.visual), i(2) })),
+    mw({ trig = "ub", desc = "\\underbrace{}_{}" }, fmta("{\\underbrace{<>}_{<>}}", { d(1, tex.visual), i(2) })),
+    mw({ trig = "ob", desc = "\\overbrace{}^{}" }, fmta("{\\overbrace{<>}^{<>}}", { d(1, tex.visual), i(2) })),
     m({ trig = "ov", desc = "\\overset{}{}, z. B. IV über =" }, fmta("\\overset{<>}{<>}", { i(1), i(2) })),
 
     -- Größere Konstrukte
-    m({ trig = "sq" }, fmta("\\sqrt{<>}", { d(1, tex.visual) })),
+    mw({ trig = "sq" }, fmta("\\sqrt{<>}", { d(1, tex.visual) })),
     m({ trig = "tt" }, fmta("\\text{<>}", { i(1) })),
     m({ trig = "mcal" }, fmta("\\mathcal{<>}", { i(1) })),
     m({ trig = "case" }, fmta("\\begin{cases}\n\t<>\n\\end{cases}", { i(1) })),
     mi({ trig = "==" }, fmta("&= <> \\\\", { i(1) })),
-    m({ trig = "dint", priority = 1100 }, fmta("\\int_{<>}^{<>} <>", { i(1, "-\\infty"), i(2, "\\infty"), d(3, tex.visual) })),
+    mw({ trig = "dint", priority = 1100 }, fmta("\\int_{<>}^{<>} <>", { i(1, "-\\infty"), i(2, "\\infty"), d(3, tex.visual) })),
     m({ trig = "uuu" }, fmta("\\bigcup_{<>} ", { i(1, "i \\in I") })),
     m({ trig = "nnn" }, fmta("\\bigcap_{<>} ", { i(1, "i \\in I") })),
     mi({ trig = "<->", priority = 1100 }, t("\\leftrightarrow ")),
