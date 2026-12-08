@@ -1,8 +1,8 @@
 return {
     "neovim/nvim-lspconfig",
     dependencies = {
-        "williamboman/mason.nvim",
-        "williamboman/mason-lspconfig.nvim",
+        "mason-org/mason.nvim",
+        "mason-org/mason-lspconfig.nvim",
         "hrsh7th/cmp-nvim-lsp",
         "hrsh7th/cmp-buffer",
         "hrsh7th/cmp-path",
@@ -14,13 +14,26 @@ return {
     },
 
     config = function()
+        vim.api.nvim_create_autocmd("LspAttach", {
+            callback = function(event)
+                local opts = { noremap = true, silent = true, buffer = event.buf }
+
+                vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+                vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+                vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
+                vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+                vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+                vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+                vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+
+                vim.keymap.set("n", "<leader>f", function()
+                    vim.lsp.buf.format({ async = false })
+                end, opts)
+            end,
+        })
+
         local cmp = require('cmp')
         local cmp_lsp = require("cmp_nvim_lsp")
-        local capabilities = vim.tbl_deep_extend(
-            "force",
-            {},
-            vim.lsp.protocol.make_client_capabilities(),
-            cmp_lsp.default_capabilities())
 
         require("fidget").setup({})
         require("mason").setup()
@@ -31,41 +44,8 @@ return {
                 "pyright",
                 "jdtls",
                 "ts_ls",
+                "tailwindcss"
             },
-            automatic_installation = true,
-            handlers = {
-                function(server_name) -- default handler (optional)
-                    require("lspconfig")[server_name].setup {
-                        capabilities = capabilities,
-                        on_attach = function(_, bufnr)
-                            local opts = { noremap = true, silent = true, buffer = bufnr }
-                            vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-                            vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-                            vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
-                            vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-                            vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-                            vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-                            vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-                            vim.keymap.set("n", "<leader>f", function() vim.lsp.buf.format { async = true } end, opts)
-                        end,
-                    }
-                end,
-
-                ["lua_ls"] = function()
-                    local lspconfig = require("lspconfig")
-                    lspconfig.lua_ls.setup {
-                        capabilities = capabilities,
-                        settings = {
-                            Lua = {
-				    runtime = { version = "Lua 5.1" },
-                                diagnostics = {
-                                    globals = { "vim", "it", "describe", "before_each", "after_each" },
-                                }
-                            }
-                        }
-                    }
-                end,
-            }
         })
 
         local cmp_select = { behavior = cmp.SelectBehavior.Select }
