@@ -38,6 +38,11 @@ local symbols = {
     ["xjj"] = "x_{j}", ["yjj"] = "y_{j}", ["xp1"] = "x_{n+1}", ["xmm"] = "x_{m}",
 }
 
+-- Logic, typed as words at a word start, e.g. and -> \land
+local logic = {
+    ["and"] = "\\land ", ["or"] = "\\lor ", ["neg"] = "\\neg ", ["xor"] = "\\oplus ", ["equiv"] = "\\equiv ",
+}
+
 -- Typed without backslash, e.g. sin -> \sin
 local commands = {
     "sin", "cos", "tan", "cot", "csc", "ln", "log", "exp", "star", "perp",
@@ -116,6 +121,8 @@ local snippets = {
     m({ trig = "uuu" }, fmta("\\bigcup_{<>} ", { i(1, "i \\in I") })),
     m({ trig = "nnn" }, fmta("\\bigcap_{<>} ", { i(1, "i \\in I") })),
     mi({ trig = "<->", priority = 1100 }, t("\\leftrightarrow ")),
+    -- "<=" wird schon beim Tippen zu \le; folgt noch ">", wird daraus <=>
+    mi({ trig = "\\le >", priority = 1100 }, t("\\iff ")),
     mt({ trig = "sum" }, fmta("\\sum_{<>}^{<>} <>", { i(1, "n=1"), i(2, "\\infty"), i(0) })),
     mt({ trig = "prod" }, fmta("\\prod_{<>}^{<>} <>", { i(1, "n=1"), i(2, "\\infty"), d(3, tex.visual) })),
     mt({ trig = "lim" }, fmta("\\lim_{<> \\to <>} ", { i(1, "n"), i(2, "\\infty") })),
@@ -127,6 +134,9 @@ local snippets = {
 
 for trig, latex in pairs(symbols) do
     table.insert(snippets, mi({ trig = trig }, t(latex)))
+end
+for trig, latex in pairs(logic) do
+    table.insert(snippets, m({ trig = trig }, t(latex)))
 end
 for _, name in ipairs(commands) do
     table.insert(snippets, m({ trig = name }, t("\\" .. name)))
