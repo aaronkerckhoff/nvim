@@ -106,6 +106,7 @@ local snippets = {
     m({ trig = "ov", desc = "\\overset{}{}, z. B. IV über =" }, fmta("\\overset{<>}{<>}", { i(1), i(2) })),
 
     -- Größere Konstrukte
+    mw({ trig = "box", desc = "Rahmen um eine Formel" }, fmta("\\boxed{<>}", { d(1, tex.visual) })),
     mw({ trig = "sq" }, fmta("\\sqrt{<>}", { d(1, tex.visual) })),
     m({ trig = "tt" }, fmta("\\text{<>}", { i(1) })),
     m({ trig = "mcal" }, fmta("\\mathcal{<>}", { i(1) })),

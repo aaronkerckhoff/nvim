@@ -55,6 +55,8 @@ return {
     titled_env("kor", "korollar"),
     titled_env("bem", "bemerkung"),
     titled_env("bsp", "beispiel"),
+    titled_env("box", "kasten"),
+    titled_env("frage", "frage"),
     titled_env("bew", "proof"),
     s({ trig = "ind", condition = tex.line_begin, desc = "Induktionsbeweis" }, fmta([[
 \begin{proof}[Induktion über $<>$]
