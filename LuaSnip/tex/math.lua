@@ -43,6 +43,13 @@ local logic = {
     ["and"] = "\\land ", ["or"] = "\\lor ", ["neg"] = "\\neg ", ["xor"] = "\\oplus ", ["equiv"] = "\\equiv ",
 }
 
+-- Accents: "tld" -> \tilde{}, or after a letter or command: xtld -> \tilde{x}, \lambdatld -> \tilde{\lambda}
+local accents = { bar = "overline", hat = "hat", tld = "tilde" }
+-- \widehat von Hand getippt darf nicht zu \hat{\wide} werden
+local not_wide = require("luasnip.extras.conditions").make_condition(function(_, _, captures)
+    return captures[1] ~= "\\wide"
+end)
+
 -- Typed without backslash, e.g. sin -> \sin
 local commands = {
     "sin", "cos", "tan", "cot", "csc", "ln", "log", "exp", "star", "perp",
@@ -85,10 +92,6 @@ local snippets = {
     mi({ trig = ".," }, fmta("\\vec{<>}", { i(1) })),
     m({ trig = "(%a),%.", trigEngine = "pattern", priority = 1100 }, fmta("\\vec{<>}", { capture(1) })),
     m({ trig = "(%a)%.,", trigEngine = "pattern", priority = 1100 }, fmta("\\vec{<>}", { capture(1) })),
-    m({ trig = "bar" }, fmta("\\overline{<>}", { i(1) })),
-    m({ trig = "(%a)bar", trigEngine = "pattern", priority = 1100 }, fmta("\\overline{<>}", { capture(1) })),
-    m({ trig = "hat" }, fmta("\\hat{<>}", { i(1) })),
-    m({ trig = "(%a)hat", trigEngine = "pattern", priority = 1100 }, fmta("\\hat{<>}", { capture(1) })),
     m({ trig = "conj" }, fmta("\\overline{<>}", { i(1) })),
 
     -- Klammern
@@ -134,6 +137,13 @@ local snippets = {
 
 for trig, latex in pairs(symbols) do
     table.insert(snippets, mi({ trig = trig }, t(latex)))
+end
+for trig, command in pairs(accents) do
+    local accent = "\\" .. command .. "{<>}"
+    table.insert(snippets, m({ trig = trig }, fmta(accent, { i(1) })))
+    table.insert(snippets, m({ trig = "(%a)" .. trig, trigEngine = "pattern", priority = 1100 }, fmta(accent, { capture(1) })))
+    table.insert(snippets, m({ trig = "(\\%a+)" .. trig, trigEngine = "pattern", priority = 1100, condition = math_cond * not_wide },
+        fmta(accent, { capture(1) })))
 end
 for trig, latex in pairs(logic) do
     table.insert(snippets, m({ trig = trig }, t(latex)))
